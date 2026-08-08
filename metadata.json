@@ -1,0 +1,6 @@
+{
+  "name": "About! Direct Access Marketplace",
+  "description": "Direct-access marketplace platform connecting users with personalities via structured queues, auctions, group sessions, and session recordings.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

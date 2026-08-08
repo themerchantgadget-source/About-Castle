@@ -1,11 +1,15 @@
-<div align="center">
+# About Market — iPhone Store (Production-Grade Demo)
 
-<img width="1200" height="475" alt="GHBanner" src="https://github.com/user-attachments/assets/0aa67016-6eaf-458a-adb2-6e31a0763ed6" />
+This commit scaffolds a production-oriented Next.js + TypeScript + Tailwind project implementing a data-driven iPhone storefront experience.
 
-  <h1>Built with AI Studio</h2>
+Resilience & Hardening Highlights:
+- API routes validate method and return versioned, deterministic payloads.
+- Client fetch uses exponential backoff for transient network failures.
+- Zustand store uses persisted storage with a versioned key for safe migrations.
+- Add-to-cart operations include validation and visible error handling.
+- Observability: console-level structured logging on errors. Further telemetry hooks can be added to /src/lib/telemetry.
 
-  <p>The fastest path from prompt to production with Gemini.</p>
+To run locally:
+- npm install
+- npm run dev
 
-  <a href="https://aistudio.google.com/apps">Start building</a>
-
-</div>

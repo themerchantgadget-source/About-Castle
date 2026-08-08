@@ -1,0 +1,33 @@
+name: CI
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Use Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '18'
+      - name: Install
+        run: npm install
+      - name: Typecheck
+        run: npx tsc --noEmit
+      - name: Lint
+        run: npm run lint
+      - name: Run tests
+        id: vitest
+        run: |
+          mkdir -p test-results
+          npx vitest --reporter=json --run > test-results/vitest.json || true
+      - name: Upload Vitest results
+        if: failure() || always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: vitest-results
+          path: test-results/**

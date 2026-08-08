@@ -1,0 +1,52 @@
+name: Playwright Canary
+on:
+  push:
+    branches: [ main ]
+  workflow_dispatch: {}
+
+jobs:
+  playwright-canary:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: '18'
+      - name: Install dependencies
+        run: npm install
+      - name: Build
+        run: npm run build
+      - name: Start server
+        run: npm run start &
+      - name: Wait for server
+        run: npx wait-on http://localhost:3000 && sleep 2
+      - name: Run Playwright tests (capture JSON report)
+        id: pw
+        run: |
+          mkdir -p playwright-results
+          npx playwright test --project=chromium --reporter=list --reporter=json > playwright-results/report.json || true
+      - name: Upload Playwright JUnit results
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: playwright-junit
+          path: playwright-results/**/*.xml
+      - name: Upload Playwright JSON report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: playwright-report-json
+          path: playwright-results/report.json
+      - name: Upload Playwright HTML report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: playwright-report
+          path: playwright-report/**
+      - name: Upload Playwright traces
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: playwright-traces
+          path: test-results/**

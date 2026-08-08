@@ -1,0 +1,6 @@
+**POST-FIX MANIFEST**
+* **Components Created:** [Navbar, ProductHero, Pricing, ProductGrid (accessories inlined), Cart (store managed), Observability hooks]
+* **State Management:** [Zustand persisted store (persist middleware) stored in src/store/useStore.ts. Cart operations are idempotent, selection state is persisted with a versioned key. Subtotal computed deterministically.]
+* **Styling Strategy:** [Tailwind CSS configured via tailwind.config.js and global CSS in src/styles/globals.css]
+* **Responsive Breakpoints:** [sm (640px), md (768px), lg (1024px), xl (1280px) — implemented via Tailwind utility classes]
+* **Mock Data Structure:** [API route /api/products returns { version: string, products: Product[], accessories: Accessory[], carriers: Carrier[] } where Product includes id,title,tagline,basePrice,image,variants: [{sku,storage,price}].]

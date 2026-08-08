@@ -1,0 +1,471 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>App Configuration & Design Tokens - Direct Access Marketplace</title>
+  <style>
+    /* ============================================================
+       TOKEN-ALIGNED & RESPONSIVE MOBILE-FIRST CSS
+       Source: Token-aligned PUBG × Spider-Man App Store Page
+       Conventions: --*-px for physical px, --fs-* for typography
+       ============================================================ */
+
+    :root {
+      /* ---- Meta ---- */
+      --token-scale: 3;                       /* px ÷ 3 = pt */
+      --canvas-w-px: 1125px;
+      --canvas-h-px: 2436px;
+      --canvas-w: 375pt;
+      --canvas-h: 812pt;
+
+      /* ---- Colors ---- */
+      --sys-blue:            #0a84ff;
+      --sys-dark-bg:         #1c1c1e;
+      --sys-gray:            #8e8e93;
+      --hero-identity-azure: #4c9fc9;
+      --hero-scrim:          #448fb6;
+      --card-label-cream:    #fcead4;
+      --subtitle-cyan:       #a9e3f5;
+      --purchase-caption:    #56a1c8;
+      --close-btn-fill:      #1c3a4a;
+      --text-on-hero:        #ffffff;
+      --sub-on-hero:         #c9eaf7;
+
+      /* ---- Fluid Type Base (Clamp keeps ratios across viewports) ---- */
+      --fs-pill:     clamp(13px, 2.6vw + 4px, 17pt);
+      --fs-kicker:   clamp(11px, 1.7vw + 4px, 11pt);
+      --fs-hero:     clamp(26px, 7vw + 4px, 30pt);
+      --fs-hero-sub: clamp(15px, 3vw + 3px, 17pt);
+      --fs-app-name: clamp(15px, 3.2vw + 4px, 19pt);
+      --fs-app-sub:  clamp(13px, 2.8vw + 4px, 17pt);
+      --fs-editorial:clamp(15px, 3vw + 3px, 17pt);
+      --fs-label:    clamp(10px, 2vw + 2px, 12pt);
+      --fs-card-sub: clamp(11px, 2.3vw + 3px, 13pt);
+      --fs-purchase: clamp(9px, 1.3vw + 3px, 8pt);
+
+      /* ---- Fluid Spacing ---- */
+      --sp-inset:    clamp(14px, 4vw, 20pt);
+      --sp-gap:      clamp(10px, 2.6vw, 13pt);
+      --sp-dark-top: clamp(40px, 8vh, 103pt);
+      --sp-head-body:clamp(20px, 4vw, 40pt);
+      --sp-body-lab: clamp(16px, 3vw, 20pt);
+      --sp-lab-card: clamp(30px, 6vh, 111pt);
+
+      /* ---- Radii ---- */
+      --r-pill: clamp(8px, 2vw, 8pt);
+      --r-get:  clamp(9px, 2.2vw, 9pt);
+      --r-card: clamp(16px, 5vw, 20pt);
+
+      /* ---- Gradient / Scrim ---- */
+      --hero-gradient: linear-gradient(
+        180deg, #8be2f6 0%, #4c9fc9 12%, #4c9fc9 86%, #4a9cc6 90%, #448fb6 100%
+      );
+      --hero-scrim-overlay: rgba(20, 60, 90, 0.28);
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      background: var(--sys-dark-bg);
+      color: var(--text-on-hero);
+      font-family: -apple-system, "SF Pro Display", "SF Pro Text", "SF Pro", system-ui, sans-serif;
+      -webkit-font-smoothing: antialiased;
+      max-width: 100%;
+      overflow-x: hidden;
+      line-height: 1.5;
+    }
+
+    /* Notch & Safe Area Standardization */
+    .safe-top-padding {
+      padding-top: env(safe-area-inset-top, 20px);
+    }
+
+    /* Layout Container */
+    .app-container {
+      max-width: 1125px;
+      margin: 0 auto;
+      background: var(--sys-dark-bg);
+      min-height: 100vh;
+      box-shadow: 0 0 80px rgba(0,0,0,0.8);
+    }
+
+    /* ---- HERO SECTION ---- */
+    .hero {
+      position: relative;
+      width: 100%;
+      height: clamp(420px, 50vh, 1389px);
+      overflow: hidden;
+      background: var(--hero-gradient);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: var(--sp-inset);
+    }
+
+    .hero__scrim {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(
+        to bottom,
+        transparent 0%,
+        transparent 65%,
+        var(--hero-scrim-overlay) 100%
+      );
+      pointer-events: none;
+    }
+
+    .hero__top-bar {
+      position: relative;
+      z-index: 10;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    /* HAPPENING NOW Pill */
+    .event-pill {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: clamp(8px, 1.4vw, 13pt) clamp(16px, 3vw, 22pt);
+      border-radius: var(--r-pill);
+      background: rgba(255, 255, 255, 0.18);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      font-size: var(--fs-pill);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.7px;
+      color: var(--text-on-hero);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+    }
+
+    /* X Close Button */
+    .close-btn {
+      width: clamp(34px, 8vw, 36pt);
+      height: clamp(34px, 8vw, 36pt);
+      border-radius: 50%;
+      background: var(--close-btn-fill);
+      border: none;
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+      position: relative;
+      transition: transform 0.15s ease;
+    }
+    .close-btn:active { transform: scale(0.92); }
+    .close-btn::before, .close-btn::after {
+      content: "";
+      position: absolute;
+      width: 44%;
+      height: 2.5px;
+      background: var(--text-on-hero);
+      border-radius: 1px;
+    }
+    .close-btn::before { transform: rotate(45deg); }
+    .close-btn::after  { transform: rotate(-45deg); }
+
+    /* Hero Content Box */
+    .hero__copy {
+      position: relative;
+      z-index: 10;
+      margin-bottom: var(--sp-gap);
+    }
+
+    .type-kicker {
+      font-size: var(--fs-kicker);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+      color: rgba(255, 255, 255, 0.9);
+      margin-bottom: 6px;
+    }
+
+    .type-hero-headline {
+      font-size: var(--fs-hero);
+      font-weight: 700;
+      line-height: 1.25;
+      letter-spacing: -0.01em;
+      color: var(--text-on-hero);
+    }
+
+    .type-hero-sub {
+      font-size: var(--fs-hero-sub);
+      font-weight: 400;
+      line-height: 1.35;
+      color: var(--sub-on-hero);
+      margin-top: 8px;
+    }
+
+    /* ---- APP / CREATOR ACTION ROW ---- */
+    .app-row {
+      position: relative;
+      z-index: 10;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 14px var(--sp-inset);
+      background: var(--sys-dark-bg);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .icon-cell {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      overflow: hidden;
+      flex-shrink: 0;
+      background: rgba(255,255,255,0.1);
+      display: grid;
+      place-items: center;
+      font-weight: 700;
+      font-size: 16px;
+      border: 1px solid rgba(255,255,255,0.15);
+    }
+
+    .app-info { flex: 1; min-width: 0; }
+    
+    .type-app-name {
+      font-size: var(--fs-app-name);
+      font-weight: 700;
+      letter-spacing: 0.3px;
+      color: var(--text-on-hero);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .type-app-subtitle {
+      font-size: var(--fs-app-sub);
+      font-weight: 400;
+      color: var(--subtitle-cyan);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      margin-top: 2px;
+    }
+
+    /* Interactive Buttons with Haptic Hook */
+    .get-btn {
+      flex-shrink: 0;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 80px;
+      height: 36px;
+      padding: 0 16px;
+      border-radius: var(--r-get);
+      background: #71B1CA;
+      color: var(--sys-dark-bg);
+      font-size: var(--fs-app-sub);
+      font-weight: 700;
+      border: none;
+      cursor: pointer;
+      text-decoration: none;
+      transition: transform 0.1s ease, background-color 0.15s ease;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .get-btn:active {
+      transform: scale(0.95);
+      background-color: #5ea1bb;
+    }
+
+    .type-purchase-cap {
+      font-size: var(--fs-purchase);
+      font-weight: 400;
+      color: var(--purchase-caption);
+      text-align: right;
+      padding: 4px var(--sp-inset) 0;
+    }
+
+    /* ---- EDITORIAL SECTION ---- */
+    .editorial {
+      padding: var(--sp-dark-top) var(--sp-inset) 0;
+    }
+
+    .type-dark-headline {
+      font-size: var(--fs-editorial);
+      font-weight: 600;
+      line-height: 1.5;
+      color: var(--text-on-hero);
+    }
+    .type-dark-headline .run {
+      font-weight: 400;
+      color: var(--sys-gray);
+    }
+
+    .type-body {
+      margin-top: var(--sp-head-body);
+      font-size: var(--fs-editorial);
+      font-weight: 400;
+      line-height: 1.6;
+      color: var(--sys-gray);
+    }
+    .type-body em { font-style: italic; }
+
+    .type-section-label {
+      margin-top: var(--sp-body-lab);
+      font-size: var(--fs-label);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+      color: var(--sys-blue);
+    }
+
+    /* ---- STORY / ACCESS CARD ---- */
+    .story-card {
+      margin: var(--sp-lab-card) var(--sp-inset) 40px;
+      border-radius: var(--r-card);
+      overflow: hidden;
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      box-shadow: 0 12px 32px rgba(0,0,0,0.4);
+    }
+
+    .story-card__media {
+      width: 100%;
+      height: clamp(180px, 35vw, 320px);
+      object-fit: cover;
+      display: block;
+      background: linear-gradient(135deg, #1c3a4a, #0a84ff);
+    }
+
+    .story-card__body {
+      padding: 20px var(--sp-inset);
+    }
+
+    .type-card-label {
+      font-size: var(--fs-label);
+      font-weight: 500;
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+      color: var(--card-label-cream);
+    }
+
+    .type-card-headline {
+      margin-top: 4px;
+      font-size: var(--fs-editorial);
+      font-weight: 700;
+      line-height: 1.4;
+      color: var(--text-on-hero);
+    }
+
+    .type-card-sub {
+      margin-top: 4px;
+      font-size: var(--fs-card-sub);
+      font-weight: 400;
+      color: #b5b5bb;
+    }
+
+    /* Haptic log toast notification */
+    .haptic-toast {
+      position: fixed;
+      bottom: 24px;
+      left: 50%;
+      transform: translateX(-50%) translateY(100px);
+      background: rgba(10, 132, 255, 0.95);
+      color: white;
+      padding: 10px 20px;
+      border-radius: 20px;
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: 0.3px;
+      backdrop-filter: blur(10px);
+      box-shadow: 0 8px 24px rgba(0,0,0,0.5);
+      transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+      z-index: 9999;
+      pointer-events: none;
+    }
+    .haptic-toast.show {
+      transform: translateX(-50%) translateY(0);
+    }
+  </style>
+</head>
+<body>
+  <div class="app-container safe-top-padding">
+    
+    <!-- Hero Profile Header (Full Bleed with Safe Area Handling) -->
+    <section class="hero">
+      <div class="hero__scrim"></div>
+      
+      <div class="hero__top-bar">
+        <div class="event-pill">Direct Access Room</div>
+        <button class="close-btn" aria-label="Close" onclick="triggerHapticFeedback(15, 'Header Dismiss')"></button>
+      </div>
+
+      <div class="hero__copy">
+        <p class="type-kicker">@alex_rivera • LIVE QUEUE</p>
+        <h1 class="type-hero-headline">1-on-1 Strategy & Mentorship</h1>
+        <p class="type-hero-sub">Reserve your spot or skip the queue floor directly.</p>
+      </div>
+    </section>
+
+    <!-- App Action Header Bar -->
+    <div class="app-row">
+      <div class="icon-cell">AR</div>
+      <div class="app-info">
+        <p class="type-app-name">Alex Rivera</p>
+        <p class="type-app-subtitle">14 in queue • Floor $150</p>
+      </div>
+      <button class="get-btn" onclick="triggerHapticFeedback(30, 'Join Queue')">Join</button>
+    </div>
+    <div class="type-purchase-cap">In-App Direct Access Session</div>
+
+    <!-- Editorial Intro & System Information -->
+    <section class="editorial">
+      <p class="type-dark-headline">
+        Direct Access sessions <span class="run">are live and ready to claim. Experience instant access to top advisors with haptic-enhanced queue tracking.</span>
+      </p>
+
+      <p class="type-body">
+        Join the queue or place an instant urgency bid to skip to position #1. <em>Your session activates automatically as soon as the host is ready.</em>
+      </p>
+
+      <p class="type-section-label">HAPPENING NOW</p>
+    </section>
+
+    <!-- Interactive Marketplace Card -->
+    <article class="story-card">
+      <div class="story-card__media" style="display: flex; align-items: center; justify-content: center;">
+        <span style="font-size: 40px; opacity: 0.8;">⚡</span>
+      </div>
+      <div class="story-card__body">
+        <p class="type-card-label">Special Event Access</p>
+        <h2 class="type-card-headline">Priority Skip-the-Line Floor</h2>
+        <p class="type-card-sub">Instant 1-on-1 session guarantee</p>
+        <div style="margin-top: 16px; display: flex; gap: 10px;">
+          <button class="get-btn" style="flex: 1;" onclick="triggerHapticFeedback(25, 'Skip to Front')">
+            Skip Floor $150
+          </button>
+        </div>
+      </div>
+    </article>
+
+  </div>
+
+  <!-- Toast Notification for Haptic Feedback Simulation -->
+  <div id="toast" class="haptic-toast">Haptic Triggered (window.navigator.vibrate)</div>
+
+  <script>
+    function triggerHapticFeedback(ms, actionName) {
+      // Execute physical haptic vibration if supported on device
+      if ('vibrate' in navigator) {
+        try {
+          navigator.vibrate(ms);
+        } catch (e) {
+          console.warn('Vibration API blocked or unavailable', e);
+        }
+      }
+      
+      // Visual feedback toast for editor webview preview
+      const toast = document.getElementById('toast');
+      toast.textContent = '⚡ Haptic Triggered (' + ms + 'ms) — ' + actionName;
+      toast.classList.add('show');
+      setTimeout(() => {
+        toast.classList.remove('show');
+      }, 1500);
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,48 @@
+{
+  "version": "1.0",
+  "products": [
+    {
+      "id": "iphone-17-pro",
+      "title": "iPhone 17 Pro",
+      "tagline": "A magical leap. Pro performance.",
+      "basePrice": 1099,
+      "image": "/images/iphone17pro.png",
+      "variants": [
+        { "sku": "17p-128", "storage": "128GB", "price": 1099 },
+        { "sku": "17p-256", "storage": "256GB", "price": 1249 },
+        { "sku": "17p-512", "storage": "512GB", "price": 1449 }
+      ]
+    },
+    {
+      "id": "iphone-17-pro-max",
+      "title": "iPhone 17 Pro Max",
+      "tagline": "Max-sized performance.",
+      "basePrice": 1199,
+      "image": "/images/iphone17promax.png",
+      "variants": [
+        { "sku": "17pm-256", "storage": "256GB", "price": 1199 },
+        { "sku": "17pm-512", "storage": "512GB", "price": 1399 },
+        { "sku": "17pm-1tb", "storage": "1TB", "price": 1649 }
+      ]
+    },
+    {
+      "id": "iphone-air",
+      "title": "iPhone Air",
+      "tagline": "Featherlight power.",
+      "basePrice": 799,
+      "image": "/images/iphoneair.png",
+      "variants": [
+        { "sku": "air-128", "storage": "128GB", "price": 799 },
+        { "sku": "air-256", "storage": "256GB", "price": 949 }
+      ]
+    }
+  ],
+  "accessories": [
+    { "id": "case-leather", "title": "Leather Case", "price": 59, "image": "/images/case.png" },
+    { "id": "magsafe", "title": "MagSafe Charger", "price": 39, "image": "/images/magsafe.png" }
+  ],
+  "carriers": [
+    { "id": "carrier-a", "name": "FastMobile", "deal": "Trade-in and save up to $300" },
+    { "id": "carrier-b", "name": "NetWireless", "deal": "0% APR for 24 months" }
+  ]
+}

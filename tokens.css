@@ -1,0 +1,321 @@
+/* ============================================================
+   TOKEN-ALIGNED CSS — PUBG × SPIDER-MAN APP STORE PAGE
+   Source: pixel analysis of 1125×2436 @3x screenshot
+   Conventions: --*-px for physical px, no suffix = logical pt
+   (pt = px ÷ 3). Scale root font to 1pt units if preferred.
+   ============================================================ */
+
+:root {
+  /* ---- Meta ---- */
+  --token-scale: 3;                       /* px ÷ 3 = pt */
+  --canvas-w-px: 1125px;
+  --canvas-h-px: 2436px;
+  --canvas-w: 375pt;
+  --canvas-h: 812pt;
+
+  /* ---- Colors (from `colors` + `hero.colors`) ---- */
+  --sys-blue:            #0a84ff;
+  --sys-dark-bg:         #1c1c1e;
+  --sys-gray:            #8e8e93;
+  --hero-identity-azure: #4c9fc9;
+  --hero-scrim:          #448fb6;
+  --card-label-cream:    #fcead4;
+  --subtitle-cyan:       #a9e3f5;
+  --purchase-caption:    #56a1c8;
+  --close-btn-fill:      #1c3a4a;
+  --text-on-hero:        #ffffff;
+  --sub-on-hero:         #c9eaf7;
+
+  /* ---- Typography sizes (pt) ---- */
+  --fs-event-pill:     17pt;
+  --fs-kicker:         11pt;
+  --fs-hero-headline:  30pt;
+  --fs-hero-sub:       17pt;
+  --fs-app-name:       19pt;
+  --fs-app-subtitle:   17pt;
+  --fs-dark-headline:  17pt;
+  --fs-body:           17pt;
+  --fs-section-label:  12pt;
+  --fs-card-label:     12pt;
+  --fs-card-headline:  17pt;
+  --fs-card-sub:       13pt;
+  --fs-get-label:      17pt;
+  --fs-purchase-cap:   8pt;
+
+  /* ---- Spacing (pt) ---- */
+  --sp-content-inset:        20pt;
+  --sp-headline-to-subtitle: 13pt;
+  --sp-sub-to-break:         64pt;
+  --sp-dark-pad-top:        103pt;
+  --sp-headline-to-body:     40pt;
+  --sp-body-to-label:        20pt;
+  --sp-label-to-card:       111pt;
+  --sp-name-to-subtitle:      0pt;
+  --sp-subtitle-to-caption:   2pt;
+  --sp-card-label-gap:        2pt;
+  --sp-card-image-zone:      43pt;
+
+  /* ---- Radii / strokes (pt) ---- */
+  --radius-event-pill:  8pt;
+  --radius-get-btn:     9pt;
+  --radius-story-card: 20pt;
+  --stroke-close-x:   2.5px;
+
+  /* ---- Component dimensions ---- */
+  --event-pill-w: 136pt;
+  --event-pill-h:  43pt;
+  --close-dia:     36pt;
+  --icon-cell:     37pt;
+  --icon-art-inset: 8pt;
+  --get-btn-w: 69pt;
+  --get-btn-h: 36pt;
+  --get-pad-x:  8pt;
+  --get-pad-y:  6pt;
+  --story-card-w: 335pt;
+
+  /* ---- Gradient / scrim ---- */
+  --hero-gradient: linear-gradient(
+    180deg,
+    #8be2f6 0%, #4c9fc9 12%, #4c9fc9 86%, #4a9cc6 90%, #448fb6 100%
+  );
+  --hero-scrim-overlay: rgba(20, 60, 90, 0.28);
+  --hero-scrim-start: 86%;
+}
+
+/* ============================================================
+   TYPOGRAPHY CLASSES
+   ============================================================ */
+
+.f-sans {
+  font-family: -apple-system, "SF Pro Display", "SF Pro Text", "SF Pro", sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* eventPill: 17pt/600, caps, +0.7px tracking, white */
+.type-event-pill {
+  font-size: var(--fs-event-pill);
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.7px;
+  color: var(--text-on-hero);
+}
+
+/* kicker: 11pt/600 caps +0.8px (LIMITED-TIME EVENT) */
+.type-kicker {
+  font-size: var(--fs-kicker);
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.8px;
+  color: rgba(255, 255, 255, 0.9);
+}
+
+/* heroHeadline: 30pt/700, 147% leading, 2 lines */
+.type-hero-headline {
+  font-size: var(--fs-hero-headline);
+  font-weight: 700;
+  line-height: 1.47;
+  letter-spacing: 0;
+  color: var(--text-on-hero);
+}
+
+/* heroSubtitle: 17pt/400, 135% leading */
+.type-hero-sub {
+  font-size: var(--fs-hero-sub);
+  font-weight: 400;
+  line-height: 1.35;
+  color: var(--sub-on-hero);
+}
+
+/* appName: 19pt/700 +0.3px */
+.type-app-name {
+  font-size: var(--fs-app-name);
+  font-weight: 700;
+  letter-spacing: 0.3px;
+  color: var(--text-on-hero);
+}
+
+/* appSubtitle: 17pt/400 light cyan */
+.type-app-subtitle {
+  font-size: var(--fs-app-subtitle);
+  font-weight: 400;
+  color: var(--subtitle-cyan);
+}
+
+/* darkHeadline: 17pt/600, 150% leading; mixed-weight sentence */
+.type-dark-headline {
+  font-size: var(--fs-dark-headline);
+  font-weight: 600;
+  line-height: 1.5;
+  color: var(--text-on-hero);
+}
+.type-dark-headline .run {
+  font-weight: 400;
+  color: var(--sys-gray);
+}
+
+/* body: 17pt/400, 160% leading, gray, italic emphasis */
+.type-body {
+  font-size: var(--fs-body);
+  font-weight: 400;
+  line-height: 1.6;
+  color: var(--sys-gray);
+}
+.type-body em {
+  font-style: italic;
+}
+
+/* sectionLabel: 12pt/600 caps +0.4px system blue */
+.type-section-label {
+  font-size: var(--fs-section-label);
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.4px;
+  color: var(--sys-blue);
+}
+
+/* cardLabel: 12pt/500 caps +0.6px cream */
+.type-card-label {
+  font-size: var(--fs-card-label);
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.6px;
+  color: var(--card-label-cream);
+}
+
+/* cardHeadline: 17pt/700, 150% leading */
+.type-card-headline {
+  font-size: var(--fs-card-headline);
+  font-weight: 700;
+  line-height: 1.5;
+  color: var(--text-on-hero);
+}
+
+/* cardSub: 13pt/400 */
+.type-card-sub {
+  font-size: var(--fs-card-sub);
+  font-weight: 400;
+  color: #b5b5bb;
+}
+
+/* getLabel: 17pt/700 dark ink */
+.type-get-label {
+  font-size: var(--fs-get-label);
+  font-weight: 700;
+  color: var(--sys-dark-bg);
+}
+
+/* purchaseCaption: 8pt/400 */
+.type-purchase-cap {
+  font-size: var(--fs-purchase-cap);
+  font-weight: 400;
+  color: var(--purchase-caption);
+}
+
+/* ============================================================
+   LAYOUT / SPACING UTILITIES
+   ============================================================ */
+
+.inset-content { padding-left: var(--sp-content-inset); padding-right: var(--sp-content-inset); }
+
+.gap-headline-sub   { margin-top: var(--sp-headline-to-subtitle); }
+.gap-sub-break      { margin-bottom: var(--sp-sub-to-break); }
+.gap-dark-pad-top   { padding-top: var(--sp-dark-pad-top); }
+.gap-headline-body  { margin-top: var(--sp-headline-to-body); }
+.gap-body-label     { margin-top: var(--sp-body-to-label); }
+.gap-label-card     { margin-top: var(--sp-label-to-card); }
+.gap-name-sub       { margin-top: var(--sp-name-to-subtitle); }
+.gap-sub-caption    { margin-top: var(--sp-subtitle-to-caption); }
+.gap-card-label     { margin-top: var(--sp-card-label-gap); }
+
+/* ============================================================
+   COMPONENT CLASSES
+   ============================================================ */
+
+.hero {
+  position: relative;
+  width: var(--canvas-w);
+  height: 463pt;                      /* 1389px */
+  overflow: hidden;
+  background-color: var(--sys-dark-bg); /* hard cut below */
+}
+.hero__bg {
+  position: absolute; inset: 0;
+  background: var(--hero-gradient);
+}
+.hero__scrim {
+  position: absolute;
+  left: 0; right: 0; bottom: 0;
+  height: 30%;                        /* fade starts ~86% depth */
+  background: linear-gradient(
+    to bottom,
+    transparent 0%,
+    var(--hero-scrim-overlay) 100%
+  );
+  pointer-events: none;
+}
+
+/* HAPPENING NOW pill: 136×43pt, r8, 14% white + blur */
+.event-pill {
+  display: inline-block;
+  width: var(--event-pill-w);
+  height: var(--event-pill-h);
+  padding: 13pt 22pt;
+  border-radius: var(--radius-event-pill);
+  background: rgba(255, 255, 255, 0.14);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  box-sizing: border-box;
+}
+
+/* X close button: 36pt circle, dark slate-teal */
+.close-btn {
+  width: var(--close-dia);
+  height: var(--close-dia);
+  border-radius: 50%;
+  background: var(--close-btn-fill);
+  display: grid; place-items: center;
+}
+.close-btn::before, .close-btn::after {
+  content: "";
+  position: absolute;
+  width: 40%; height: var(--stroke-close-x);
+  background: var(--text-on-hero);
+  border-radius: 1px;
+}
+.close-btn::before { transform: rotate(45deg); }
+.close-btn::after  { transform: rotate(-45deg); }
+
+/* App icon squircle cell: 37pt with 8pt artwork inset */
+.icon-cell {
+  width: var(--icon-cell);
+  height: var(--icon-cell);
+  border-radius: 22%;                 /* squircle approximation */
+  overflow: hidden;
+  padding: var(--icon-art-inset);
+  box-sizing: border-box;
+}
+
+/* Get button: 69×36pt, r9, frosted fill */
+.get-btn {
+  display: inline-block;
+  min-width: var(--get-btn-w);
+  height: var(--get-btn-h);
+  padding: var(--get-pad-y) var(--get-pad-x);
+  border-radius: var(--radius-get-btn);
+  background: rgba(113, 177, 202, 0.35);   /* #71B1CA frosted over dark */
+  backdrop-filter: blur(8px);
+  text-align: center;
+}
+
+/* Story card: 335pt wide, r20, 20pt inner inset */
+.story-card {
+  width: var(--story-card-w);
+  border-radius: var(--radius-story-card);
+  overflow: hidden;
+  background: var(--sys-dark-bg);
+}
+.story-card__media { height: var(--sp-card-image-zone); object-fit: cover; }
+.story-card__body { padding: 16pt var(--sp-content-inset); }
+.story-card__body > *:first-child { margin-top: 0; }
+.story-card__label + .story-card__headline { margin-top: var(--sp-card-label-gap); }
+.story-card__headline + .story-card__sub    { margin-top: var(--sp-card-label-gap); }
